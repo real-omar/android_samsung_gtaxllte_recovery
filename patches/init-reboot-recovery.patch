@@ -1,0 +1,12 @@
+diff --git a/init/reboot.cpp b/init/reboot.cpp
+index e07b93a..3c73bd7 100644
+--- a/init/reboot.cpp
++++ b/init/reboot.cpp
+@@ -931,7 +931,6 @@ void HandlePowerctlMessage(const std::string& command) {
+                     strlcpy(boot.command, "boot-recovery", sizeof(boot.command));
+                     if (std::string err; !write_bootloader_message(boot, &err)) {
+                         LOG(ERROR) << "Failed to set bootloader message: " << err;
+-                        return;
+                     }
+                 }
+             } else if (std::find(cmd_params.begin(), cmd_params.end(), "quiescent")

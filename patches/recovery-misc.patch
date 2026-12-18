@@ -1,0 +1,25 @@
+diff --git a/gui/gui.cpp b/gui/gui.cpp
+index e03fe91..a8a634b 100644
+--- a/gui/gui.cpp
++++ b/gui/gui.cpp
+@@ -508,7 +508,7 @@ void InputHandler::process_EV_KEY(input_event& ev)
+ 				blankTimer.toggleBlank();
+ 			}
+ 		} else {
+-			if (ev.code == KEY_POWER && key_status != KS_KEY_REPEAT) {
++			if ((ev.code == KEY_POWER || (ev.code == KEY_HOMEPAGE && blankTimer.isScreenOff())) && key_status != KS_KEY_REPEAT) {
+ 				LOGEVENT("POWER Key Released\n");
+ 				long long now = nowMs();
+ 				if (now < g_suppress_power_toggle_until_ms) {
+diff --git a/minuitwrp/graphics_utils.cpp b/minuitwrp/graphics_utils.cpp
+index 9860d89..18f4251 100644
+--- a/minuitwrp/graphics_utils.cpp
++++ b/minuitwrp/graphics_utils.cpp
+@@ -106,6 +106,7 @@ int gr_save_screenshot(const char *dest)
+     stride_bytes = surface.stride*4;
+     for(y = 0; y < surface.height; ++y)
+     {
++        for (uint32_t sx = 0; sx < surface.width; ++sx) { uint8_t t = ptr[sx*4]; ptr[sx*4] = ptr[sx*4+2]; ptr[sx*4+2] = t; }
+         png_write_row(png_ptr, ptr);
+         ptr += stride_bytes;
+     }

@@ -1,0 +1,30 @@
+--- update-binary
++++ update-binary
+@@ -1,4 +1,4 @@
+-#!/system/bin/sh
++#!/sbin/sh
+ 
+ # ******************************************************
+ # Description: 	Installer script for OrangeFox Recovery
+@@ -549,7 +549,7 @@
+ local tmp=$TMP_DIR/tmp_mboot.txt
+ 
+ 	[ -z "$tool" -o ! -e "$tool" ] && { echo 0; return; }
+-	$tool &> $tmp
++	$tool > $tmp 2>&1
+ 	local gr=$(grep "\-\-vendor" $tmp)
+ 	rm -f $tmp
+ 	[ -n "$gr" ] && echo 1 || echo 0
+@@ -776,9 +776,10 @@
+ Install_Recovery() {
+ local ttmp=$PART
+ local Is_ABD="0"
+-local PART=$(readlink $RECOVERY_PARTITION)
++local PART=$(readlink -f $RECOVERY_PARTITION 2>/dev/null)
+ 
+-    [ "$?" != "0" ] && PART=$RECOVERY_PARTITION
++    [ -z "$PART" ] && PART=$(readlink $RECOVERY_PARTITION 2>/dev/null)
++    [ -z "$PART" ] && PART=$RECOVERY_PARTITION
+ 
+     # either we've been told that it is A/B, or, it really is A/B
+     [ "$FOX_AB_DEVICE" = "1" -o "$(Is_AB_Device)" = "1" ] && Is_ABD="1"
