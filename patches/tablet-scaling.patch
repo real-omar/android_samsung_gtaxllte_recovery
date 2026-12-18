@@ -1,43 +1,18 @@
-diff --git a/bootable/recovery/variables.h b/bootable/recovery/variables.h
---- a/bootable/recovery/variables.h
-+++ b/bootable/recovery/variables.h
-@@ -18,6 +18,7 @@
- // fordownloads values
- #define OF_SCREEN_H_S "screen_original_h"
-+#define OF_SCREEN_W_S "screen_original_w"
- #define OF_SCREEN_NAV_H_S "screen_h"
- #define OF_CENTER_Y_S "center_y"
- #define OF_STATUS_H_S "status_h"
-diff --git a/bootable/recovery/data.cpp b/bootable/recovery/data.cpp
---- a/bootable/recovery/data.cpp
-+++ b/bootable/recovery/data.cpp
-@@ -36,6 +36,7 @@
- SetDefaultValues() {
-     int of_center_y = atoi(OF_SCREEN_H) / 2;
-+    int of_center_x = atoi(OF_SCREEN_W) / 2;
-     mConst.SetValue(OF_STATUS_PLACEMENT_S, of_status_placement);
-     mConst.SetValue(OF_SCREEN_H_S, OF_SCREEN_H);
-+    mConst.SetValue(OF_SCREEN_W_S, OF_SCREEN_W);
-     mData.SetValue(OF_SCREEN_NAV_H_S, OF_SCREEN_H); // mData for nide navbar function
-     mConst.SetValue(OF_STATUS_H_S, OF_STATUS_H);
-diff --git a/bootable/recovery/gui/gui.cpp b/bootable/recovery/gui/gui.cpp
---- a/bootable/recovery/gui/gui.cpp
-+++ b/bootable/recovery/gui/gui.cpp
-@@ -1,4 +1,8 @@
- // Existing scaling logic typically uses OF_SCREEN_H to compute a scale factor
-+    int virtual_w = atoi(OF_SCREEN_W);
-+    int virtual_h = atoi(OF_SCREEN_H);
-+    float scale_x = (float)actual_width / virtual_w;
-+    float scale_y = (float)actual_height / virtual_h;
--    float scale = (float)actual_height / atoi(OF_SCREEN_H);
-+    float scale = (scale_x + scale_y) / 2.0f;
-diff --git a/bootable/recovery/gui/theme/portrait_hdpi/ui.xml b/bootable/recovery/gui/theme/portrait_hdpi/ui.xml
---- a/bootable/recovery/gui/theme/portrait_hdpi/ui.xml
-+++ b/bootable/recovery/gui/theme/portrait_hdpi/ui.xml
-@@ -1,5 +1,5 @@
- <?xml version="1.0"?>
- <recovery>
- <details>
--<resolution width="1080" height="1920"/>
-+<resolution width="1200" height="1920"/>
- <author>TeamWin</author>
+diff --git a/gui/pages.cpp b/gui/pages.cpp
+index d970fda..69a4f55 100644
+--- a/gui/pages.cpp
++++ b/gui/pages.cpp
+@@ -905,6 +905,13 @@ int PageSet::LoadDetails(LoadingContext& ctx, xml_node<>* root)
+ 					tw_x_offset = offx * scale_off_w;
+ 					tw_y_offset = offy * scale_off_h;
+ #endif
++					{
++						// Uniform scaling: keep aspect ratio (round icons stay round), center leftover space
++						float scale_u = scale_w < scale_h ? scale_w : scale_h;
++						tw_x_offset += (int)((((float)gr_fb_width() + (float)tw_w_offset) - ((float)width * scale_u)) / 2.0f);
++						tw_y_offset += (int)((((float)gr_fb_height() + (float)tw_h_offset) - ((float)height * scale_u)) / 2.0f);
++						scale_w = scale_h = scale_u;
++					}
+ 					if (scale_w != 1 || scale_h != 1) {
+ 						LOGINFO("Scaling theme width %fx and height %fx, offsets x: %i y: %i w: %i h: %i\n",
+ 							scale_w, scale_h, tw_x_offset, tw_y_offset, tw_w_offset, tw_h_offset);
