@@ -1,19 +1,43 @@
-diff --git a/bootable/recovery/gui/Android.mk b/bootable/recovery/gui/Android.mk
-index 0000000..1111111 100644
---- a/bootable/recovery/gui/Android.mk
-+++ b/bootable/recovery/gui/Android.mk
-@@ -1,3 +1,11 @@
- # Android.mk
- # This file is part of the OrangeFox Recovery Project
- include $(CLEAR_VARS)
-+
-+# Force GUI scaling to match the actual screen resolution.
-+# This prevents horizontal stretching on non-1080p panels.
-+ifeq ($(GUI_WIDTH),)
-+    GUI_WIDTH := $(TARGET_SCREEN_WIDTH)
-+endif
-+ifeq ($(GUI_HEIGHT),)
-+    GUI_HEIGHT := $(TARGET_SCREEN_HEIGHT)
-+endif
-+
- TARGET_RECOVERY_GUI := true
+diff --git a/bootable/recovery/variables.h b/bootable/recovery/variables.h
+--- a/bootable/recovery/variables.h
++++ b/bootable/recovery/variables.h
+@@ -18,6 +18,7 @@
+ // fordownloads values
+ #define OF_SCREEN_H_S "screen_original_h"
++#define OF_SCREEN_W_S "screen_original_w"
+ #define OF_SCREEN_NAV_H_S "screen_h"
+ #define OF_CENTER_Y_S "center_y"
+ #define OF_STATUS_H_S "status_h"
+diff --git a/bootable/recovery/data.cpp b/bootable/recovery/data.cpp
+--- a/bootable/recovery/data.cpp
++++ b/bootable/recovery/data.cpp
+@@ -36,6 +36,7 @@
+ SetDefaultValues() {
+     int of_center_y = atoi(OF_SCREEN_H) / 2;
++    int of_center_x = atoi(OF_SCREEN_W) / 2;
+     mConst.SetValue(OF_STATUS_PLACEMENT_S, of_status_placement);
+     mConst.SetValue(OF_SCREEN_H_S, OF_SCREEN_H);
++    mConst.SetValue(OF_SCREEN_W_S, OF_SCREEN_W);
+     mData.SetValue(OF_SCREEN_NAV_H_S, OF_SCREEN_H); // mData for nide navbar function
+     mConst.SetValue(OF_STATUS_H_S, OF_STATUS_H);
+diff --git a/bootable/recovery/gui/gui.cpp b/bootable/recovery/gui/gui.cpp
+--- a/bootable/recovery/gui/gui.cpp
++++ b/bootable/recovery/gui/gui.cpp
+@@ -1,4 +1,8 @@
+ // Existing scaling logic typically uses OF_SCREEN_H to compute a scale factor
++    int virtual_w = atoi(OF_SCREEN_W);
++    int virtual_h = atoi(OF_SCREEN_H);
++    float scale_x = (float)actual_width / virtual_w;
++    float scale_y = (float)actual_height / virtual_h;
+-    float scale = (float)actual_height / atoi(OF_SCREEN_H);
++    float scale = (scale_x + scale_y) / 2.0f;
+diff --git a/bootable/recovery/gui/theme/portrait_hdpi/ui.xml b/bootable/recovery/gui/theme/portrait_hdpi/ui.xml
+--- a/bootable/recovery/gui/theme/portrait_hdpi/ui.xml
++++ b/bootable/recovery/gui/theme/portrait_hdpi/ui.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0"?>
+ <recovery>
+ <details>
+-<resolution width="1080" height="1920"/>
++<resolution width="1200" height="1920"/>
+ <author>TeamWin</author>
