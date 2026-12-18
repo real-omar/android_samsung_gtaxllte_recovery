@@ -73,12 +73,12 @@ export OF_ADVANCED_SECURITY="1"
 export OF_QUICK_BACKUP_LIST="/boot;/data;/system_image;/vendor_image;"
 export FOX_DELETE_AROMAFM="1"
 export OF_DEVICE_WITHOUT_PERSIST="1"
-#export FOX_USE_DATA_RECOVERY_FOR_SETTINGS="1"
-#export FOX_RESET_SETTINGS="0"
+export FOX_RESET_SETTINGS="0"
 export FOX_SETTINGS_ROOT_DIRECTORY="/data/media/OFRP"
 export FOX_MISCELLANEOUS_ROOT_DIRECTORY="/data/media/OFRP"
 #export OF_OPTIONS_LIST_NUM=6
 #OF_MANUAL_ROOT_VENDOR_ERROR_FIX" [NEW]
+#export FOX_USE_DATA_RECOVERY_FOR_SETTINGS="1"
 
 # Magisk
 function download_magisk(){
