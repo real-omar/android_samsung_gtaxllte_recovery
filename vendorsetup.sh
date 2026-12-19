@@ -63,8 +63,9 @@ export FOX_AB_DEVICE="0"
 export OF_USE_LEGACY_BATTERY_SERVICES="1"
 export OF_NO_TREBLE_COMPATIBILITY_CHECK="1"
 export OF_ALLOW_DISABLE_NAVBAR="1"
-export OF_SCREEN_H="1728"
-#export OF_SCREEN_H="1920"
+#export OF_SCREEN_H="1728"  #zoom in
+export OF_SCREEN_H="1920" #zoom out
+#export OF_SCREEN_H="1800"  #middle solution
 #export OF_STATUS_H="80"
 
 export TW_DEFAULT_LANGUAGE="en"
@@ -75,8 +76,8 @@ export OF_QUICK_BACKUP_LIST="/boot;/data;/system_image;/vendor_image;"
 export FOX_DELETE_AROMAFM="1"
 export OF_DEVICE_WITHOUT_PERSIST="1"
 export FOX_RESET_SETTINGS="0"
-export FOX_SETTINGS_ROOT_DIRECTORY="/data/media/OFRP"
-export FOX_MISCELLANEOUS_ROOT_DIRECTORY="/data/media/OFRP"
+#export FOX_SETTINGS_ROOT_DIRECTORY="/data/media/OFRP"
+#export FOX_MISCELLANEOUS_ROOT_DIRECTORY="/data/media/OFRP"
 #export OF_OPTIONS_LIST_NUM=6
 #OF_MANUAL_ROOT_VENDOR_ERROR_FIX" [NEW]
 #export FOX_USE_DATA_RECOVERY_FOR_SETTINGS="1"
